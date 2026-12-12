@@ -1,106 +1,309 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Basic -->
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Master the Market – Beginner's Guide</title>
-  <meta name="description" content="100% free stock market education. Learn chart reading, technical analysis, and risk management. No buy/sell tips. For learning purpose only.">
-  <link rel="canonical" href="https://example.com/">
-
-  <!-- Performance -->
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&display=swap" rel="stylesheet">
-
-  <!-- Favicons (optional) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Master the Market – Beginner's Guide">
-  <meta property="og:description" content="Learn charts & risk management. No buy/sell tips. 100% educational.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://example.com/">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1600&auto=format&fit=crop">
-
-  <!-- Minimal CSS (inline for speed) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STOCK LEARNER - India's No.1 Stock Market Channel</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root{
-      --bg1:#0c0c1d;
-      --bg2:#1a1a2b;
-      --brand: #00f0ff;
-      --brand-2:#00f0ff;
-      --text:#ffffff;
-      --muted:#b5b5c3;
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #111827;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
     }
-    *{box-sizing:border-box}
-    html,body{margin:0;padding:0}
-    body{
-      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      color:var(--text);
-      background:
-        linear-gradient(135deg, rgba(0,0,0,.45), rgba(0,0,0,.45)),
-        url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1600&auto=format&fit=crop') no-repeat center/cover fixed;
-      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
-      min-height:100vh;
+
+    /* Subtle pulse animation for the online green dot */
+    @keyframes pulseDot {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.22);
+        opacity: 0.78;
+      }
     }
-    .container{
-      max-width:520px; margin:0 auto; padding:24px 18px; text-align:center; min-height:100vh; display:flex; flex-direction:column; justify-content:center;
-      backdrop-filter: saturate(130%);
+
+    .live-dot {
+      animation: pulseDot 2s infinite ease-in-out;
     }
-    .badge{display:inline-block; font-size:.78rem; padding:6px 10px; border:1px solid #2a2a3a; border-radius:999px; color:#d6eaff; background:rgba(0,240,255,.08); margin-bottom:14px}
-    h1{font-size:1.9rem; line-height:1.2; margin:6px 0 10px; background:linear-gradient(90deg,var(--brand-2),var(--brand)); -webkit-background-clip:text; background-clip:text; color:transparent;}
-    .sub{font-size:1rem; color:var(--muted); margin:0 auto 16px; max-width:36ch}
-    .pill{
-      display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; background:rgba(0,255,153,.07); border:1px dashed rgba(0,255,153,.35); color:#d8ffe9; font-size:.9rem; margin:6px 0 18px;
+
+    /* Royal blue CTA button styling matching screenshot shadow & vibrancy */
+    .cta-btn {
+      background-color: #0b63e5;
+      box-shadow: 0 8px 20px -4px rgba(11, 99, 229, 0.42);
+      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
     }
-    ul.bullets{list-style:none; padding:0; margin:0 0 18px}
-    ul.bullets li{margin:8px 0; color:#e9eef9}
-    .cta{
-      display:inline-block; text-decoration:none; background:var(--brand); color:#041b14; padding:14px 18px; font-weight:700; border-radius:12px; box-shadow:0 0 0 0 rgba(0,255,153,.6); transform:translateZ(0);
-      transition:transform .15s ease;
-      animation:pulse 1.6s infinite;
+
+    .cta-btn:hover {
+      background-color: #0956c8;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -4px rgba(11, 99, 229, 0.52);
     }
-    .cta:active{transform:scale(.98)}
-    @keyframes pulse{
-      0%{box-shadow:0 0 0 0 rgba(0,255,153,.55)}
-      70%{box-shadow:0 0 0 20px rgba(0,255,153,0)}
-      100%{box-shadow:0 0 0 0 rgba(0,255,153,0)}
+
+    .cta-btn:active {
+      transform: translateY(0);
     }
-    .fineprint{font-size:.86rem; color:var(--muted); margin:18px auto 0; max-width:44ch}
-    .disclaimer{font-size:.78rem; color:#9aa4b2; margin:18px auto 0; max-width:50ch}
-    .safe{display:flex; align-items:center; justify-content:center; gap:8px; margin-top:14px; color:#a1ffd6; font-size:.9rem}
-    .shield{width:18px; height:18px; display:inline-block; border-radius:4px; background:linear-gradient(135deg,#0df,#0f9)}
-    footer{opacity:.8; margin-top:22px; font-size:.78rem; color:#9aa4b2}
+
+    /* Soft card shadows matching screenshot */
+    .soft-card {
+      background-color: #ffffff;
+      border: 1px solid #eef2f6;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
   </style>
 </head>
-<body>
-  <main class="container">
-    <span class="badge">100% Educational • Policy Safe</span>
-    <h1>Master the Market – Beginner's Guide</h1>
-    <p class="sub">Master the basics with beginner-friendly lessons</p>
+<body class="min-h-screen flex flex-col justify-between bg-[#f8fafc]">
 
-    <div class="pill">🚫 No Buy/Sell Tips • ✅ For Learning Purpose Only</div>
+  <!-- Main Centered Mobile-First Container -->
+  <main class="w-full max-w-[460px] mx-auto px-4 pt-6 pb-8 flex flex-col items-center text-center">
 
-    <ul class="bullets" aria-label="What you'll learn">
-      <li>• Chart basics & risk rules (no return promises)</li>
-      <li>• How to read trends without speculation</li>
-      <li>• Market discipline & common mistakes</li>
-    </ul>
+    <!-- 1. Top Live Badge -->
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecfdf5] border border-[#a7f3d0] mb-5">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#10b981] inline-block live-dot"></span>
+      <span class="text-[13.5px] font-semibold text-[#065f46] tracking-[-0.01em]">
+        <span id="online-count">5,947</span> Traders Online
+      </span>
+    </div>
 
-    <!-- CTA goes to a page-specific bridge -->
-    <a class="cta" href="bridge-lp77.html" rel="nofollow">Start Learning</a>
+    <!-- 2. Circular Profile Avatar -->
+    <!-- TO USE YOUR OWN PHOTO: Replace the image URL in src="..." below with your custom image link -->
+    <div class="relative w-[112px] h-[112px] rounded-full p-[3px] bg-[#2563eb] shadow-[0_4px_14px_rgba(37,99,235,0.22)] mb-3.5">
+      <div class="w-full h-full rounded-full overflow-hidden bg-slate-200 flex items-center justify-center">
+        <img
+          src="Gautam.jpg"
+          alt="STOCK LEARNER"
+          class="w-full h-full object-cover"
+          onerror="this.onerror=null; this.src='https://placehold.co/220x220/e2e8f0/1e293b?text=SL';"
+        />
+      </div>
+    </div>
 
-    <div class="safe"><span class="shield" aria-hidden="true"></span> Ad Policy Friendly Content</div>
+    <!-- 3. Main Heading -->
+    <h1 class="text-[28px] leading-[1.2] font-extrabold text-[#111827] tracking-[-0.02em] uppercase mb-1">
+      STOCK LEARNER
+    </h1>
 
-    <p class="fineprint">We focus on concepts & frameworks suitable for beginners.</p>
-    <p class="disclaimer"><em>This website is for educational purposes only. We do not provide investment, trading, or financial advice.</em></p>
+    <!-- 4. Subheading with Trophy Emoji -->
+    <p class="text-[15px] font-bold text-[#1d4ed8] flex items-center justify-center gap-1.5 mb-1.5">
+      <span aria-hidden="true">🏆</span>
+      <span>India's No.1 Stock Market Channel</span>
+    </p>
 
-    <footer>© <span id="y"></span> Market Basics Learning Hub</footer>
+    <!-- 5. Star Rating & Reviews -->
+    <div class="flex flex-col items-center mb-5">
+      <div class="flex items-center justify-center gap-1 text-[17px] leading-none mb-1" aria-label="5 out of 5 stars">
+        <span>⭐</span>
+        <span>⭐</span>
+        <span>⭐</span>
+        <span>⭐</span>
+        <span>⭐</span>
+      </div>
+      <span class="text-[13px] font-medium text-[#6b7280]">
+        4.9/5 (2,340 Reviews)
+      </span>
+    </div>
+
+    <!-- 6. Primary CTA Button (Top) -->
+    <a
+      href="https://t.me/+P4eilVdJn-k3ZWU1"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="cta-btn w-full py-[17px] px-6 rounded-[14px] text-white font-bold text-[17.5px] flex items-center justify-center gap-2 mb-5 no-underline"
+    >
+      <span>Join Free Telegram Channel</span>
+      <span class="text-[19px] leading-none font-semibold" aria-hidden="true">&rarr;</span>
+    </a>
+
+    <!-- 7. 3-Column Stats Row -->
+    <div class="w-full grid grid-cols-3 gap-3 mb-7">
+      <!-- Stat Card 1 -->
+      <div class="soft-card rounded-[12px] py-4 px-2 flex flex-col items-center justify-center">
+        <span class="text-[21px] font-extrabold text-[#111827] leading-tight">50K+</span>
+        <span class="text-[13px] font-medium text-[#6b7280] mt-0.5">Members</span>
+      </div>
+
+      <!-- Stat Card 2 -->
+      <div class="soft-card rounded-[12px] py-4 px-2 flex flex-col items-center justify-center">
+        <span class="text-[21px] font-extrabold text-[#111827] leading-tight">5+</span>
+        <span class="text-[13px] font-medium text-[#6b7280] mt-0.5">Years</span>
+      </div>
+
+      <!-- Stat Card 3 -->
+      <div class="soft-card rounded-[12px] py-4 px-2 flex flex-col items-center justify-center">
+        <span class="text-[21px] font-extrabold text-[#111827] leading-tight">95%</span>
+        <span class="text-[13px] font-medium text-[#6b7280] mt-0.5">Accuracy</span>
+      </div>
+    </div>
+
+    <!-- 8. Promo Headline Section -->
+    <div class="w-full mb-5">
+      <h2 class="text-[22px] font-extrabold text-[#111827] leading-[1.25] tracking-[-0.015em] mb-1">
+        Get <span class="text-[#1d4ed8]">FREE</span> Daily Calls
+      </h2>
+      <p class="text-[14.5px] font-bold text-[#1f2937] mb-1">
+        for NIFTY, BANKNIFTY &amp; SENSEX
+      </p>
+      <p class="text-[13px] font-normal text-[#6b7280]">
+        Join thousands of traders getting daily market analysis
+      </p>
+    </div>
+
+    <!-- 9. Urgency Banner Pill -->
+    <div class="w-full py-3.5 px-4 rounded-[12px] bg-[#fefce8] border border-[#fde68a] flex items-center justify-center gap-2 mb-5">
+      <span class="text-[16px]" aria-hidden="true">🔥</span>
+      <span class="text-[14.5px] font-bold text-[#854d0e]">
+        Limited FREE Access Available
+      </span>
+    </div>
+
+    <!-- 10. Feature Cards Stack -->
+    <div class="w-full flex flex-col gap-3 mb-7">
+      <!-- Feature Card 1 -->
+      <div class="soft-card w-full rounded-[12px] py-4 px-4 flex items-center gap-3.5 text-left">
+        <span class="text-[20px] leading-none flex-shrink-0" aria-hidden="true">📊</span>
+        <span class="text-[15px] font-bold text-[#1f2937]">Daily Nifty &amp; BankNifty Levels</span>
+      </div>
+
+      <!-- Feature Card 2 -->
+      <div class="soft-card w-full rounded-[12px] py-4 px-4 flex items-center gap-3.5 text-left">
+        <span class="text-[20px] leading-none flex-shrink-0" aria-hidden="true">🎓</span>
+        <span class="text-[15px] font-bold text-[#1f2937]">Educational Market Analysis</span>
+      </div>
+
+      <!-- Feature Card 3 -->
+      <div class="soft-card w-full rounded-[12px] py-4 px-4 flex items-center gap-3.5 text-left">
+        <!-- Purple People Group SVG Icon matching screenshot -->
+        <span class="w-[22px] h-[22px] flex items-center justify-center flex-shrink-0 text-[#5b21b6]" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
+            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+          </svg>
+        </span>
+        <span class="text-[15px] font-bold text-[#1f2937]">50,000+ Subscribers Community</span>
+      </div>
+    </div>
+
+    <!-- 11. Bottom CTA Button -->
+    <a
+      href="https://t.me/+P4eilVdJn-k3ZWU1"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="cta-btn w-full py-[17px] px-6 rounded-[14px] text-white font-bold text-[17.5px] flex items-center justify-center gap-2 mb-4 no-underline"
+    >
+      <span>Join Free Telegram Channel</span>
+      <span class="text-[19px] leading-none font-semibold" aria-hidden="true">&rarr;</span>
+    </a>
+
+    <!-- 12. Disclaimer Text -->
+    <p class="text-[12.5px] leading-[1.5] text-[#6b7280] max-w-[420px] px-2">
+      <strong class="font-bold text-[#4b5563]">Disclaimer:</strong> This channel is for educational purposes only. Trading involves market risk.
+    </p>
+
   </main>
 
+  <!-- 13. Footer Section -->
+  <footer class="w-full border-t border-[#e5e7eb] bg-[#f8fafc] py-6 px-4 text-center">
+    <div class="max-w-[460px] mx-auto flex flex-col items-center">
+      <nav class="flex flex-wrap items-center justify-center gap-2.5 text-[13.5px] font-bold text-[#374151] mb-2.5" aria-label="Footer Navigation">
+        <button type="button" onclick="openInfoModal('about')" class="hover:text-[#0b63e5] transition-colors cursor-pointer bg-transparent border-0 p-0 font-bold text-[#374151]">About Us</button>
+        <span class="text-[#cbd5e1] select-none">&bull;</span>
+        <button type="button" onclick="openInfoModal('terms')" class="hover:text-[#0b63e5] transition-colors cursor-pointer bg-transparent border-0 p-0 font-bold text-[#374151]">Terms</button>
+        <span class="text-[#cbd5e1] select-none">&bull;</span>
+        <button type="button" onclick="openInfoModal('disclaimer')" class="hover:text-[#0b63e5] transition-colors cursor-pointer bg-transparent border-0 p-0 font-bold text-[#374151]">Disclaimer</button>
+        <span class="text-[#cbd5e1] select-none">&bull;</span>
+        <button type="button" onclick="openInfoModal('contact')" class="hover:text-[#0b63e5] transition-colors cursor-pointer bg-transparent border-0 p-0 font-bold text-[#374151]">Contact Us</button>
+      </nav>
+      <p class="text-[12.5px] text-[#9ca3af] font-normal">
+        &copy; 2026 Gautam Jha Channel. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Clean Modal Popup for Footer Links -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 px-4" onclick="closeInfoModal(event)">
+    <div class="bg-white rounded-[16px] max-w-[400px] w-full p-6 shadow-xl text-left relative" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="modal-title" class="text-[18px] font-bold text-[#111827]">Information</h3>
+        <button type="button" onclick="hideInfoModal()" class="text-[#6b7280] hover:text-[#111827] text-xl font-bold leading-none px-2 py-1 rounded-lg cursor-pointer">&times;</button>
+      </div>
+      <p id="modal-body" class="text-[14px] leading-relaxed text-[#4b5563] mb-5"></p>
+      <button type="button" onclick="hideInfoModal()" class="w-full py-2.5 rounded-[10px] bg-[#0b63e5] text-white font-semibold text-[14px] hover:bg-[#0956c8] transition-colors cursor-pointer">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- Minimal JS for subtle live trader count fluctuation & footer modals -->
   <script>
-    document.getElementById('y').textContent = new Date().getFullYear();
+    // Subtle realistic fluctuation around 5,947 Traders Online
+    (function () {
+      const countEl = document.getElementById('online-count');
+      let currentCount = 5947;
+
+      setInterval(() => {
+        const delta = Math.floor(Math.random() * 7) - 3; // -3 to +3
+        currentCount = Math.max(5920, Math.min(5985, currentCount + delta));
+        if (countEl) {
+          countEl.textContent = currentCount.toLocaleString('en-US');
+        }
+      }, 3500);
+    })();
+
+    // Footer modal content
+    const modalContent = {
+      about: {
+        title: 'About Us',
+        body: 'STOCK LEARNER is an educational stock market community dedicated to sharing daily NIFTY, BANKNIFTY, and SENSEX chart analysis and market insights with over 50,000+ learners.'
+      },
+      terms: {
+        title: 'Terms & Conditions',
+        body: 'All content shared in the STOCK LEARNER Telegram channel is strictly for educational and informational purposes. By joining, you agree to conduct your own research before making any financial decisions.'
+      },
+      disclaimer: {
+        title: 'Disclaimer',
+        body: 'This channel is for educational purposes only. We are not SEBI registered investment advisors. Trading in equities, futures, and options involves substantial market risk.'
+      },
+      contact: {
+        title: 'Contact Us',
+        body: 'For support or inquiries, join our official Telegram channel using the button on this page and message the channel admin directly.'
+      }
+    };
+
+    function openInfoModal(key) {
+      const modal = document.getElementById('info-modal');
+      const titleEl = document.getElementById('modal-title');
+      const bodyEl = document.getElementById('modal-body');
+      const data = modalContent[key];
+
+      if (data && modal && titleEl && bodyEl) {
+        titleEl.textContent = data.title;
+        bodyEl.textContent = data.body;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function hideInfoModal() {
+      const modal = document.getElementById('info-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function closeInfoModal(event) {
+      if (event.target.id === 'info-modal') {
+        hideInfoModal();
+      }
+    }
   </script>
 </body>
 </html>
